@@ -3,23 +3,80 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIX CITY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZIX CITY - Cidade dos Seguidores</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial}
-header{text-align:center;padding:24px;background:#172943}
-h1{color:#52edaa;font-size:34px}
-main{max-width:950px;margin:auto;padding:18px}
-.panel{background:#1c2b43;padding:18px;border-radius:15px;margin-bottom:16px}
-input,button{padding:12px;border:0;border-radius:8px;margin:4px}
-input{max-width:180px}
-button{background:#52edaa;cursor:pointer;font-weight:bold}
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#101827;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#172943,#263e5e);
+}
+
+header h1{
+  color:#52edaa;
+  font-size:38px;
+  margin:0;
+}
+
+header p{
+  color:#dce8f5;
+}
+
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:18px;
+}
+
+.panel{
+  background:#1c2b43;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:18px;
+}
+
+input,button{
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  margin:4px;
+  font-size:14px;
+}
+
+input{
+  max-width:190px;
+  width:100%;
+}
+
+button{
+  background:#52edaa;
+  color:#102030;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#36d995;
+}
+
 .city{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:16px;
 }
+
 .house{
   background:#263e5e;
   padding:12px;
@@ -28,145 +85,396 @@ button{background:#52edaa;cursor:pointer;font-weight:bold}
   overflow:hidden;
   box-shadow:0 6px 18px #0004;
 }
+
 .lot{
-  height:110px;
+  height:145px;
   border-radius:12px;
-  background:linear-gradient(#87ceeb 45%,#6fc276 45%);
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(
+    #87ceeb 0 55%,
+    #78bd68 55% 100%
+  );
   display:flex;
   align-items:flex-end;
   justify-content:center;
-  margin-bottom:10px;
 }
+
+.ground{
+  position:absolute;
+  bottom:0;
+  height:30px;
+  width:100%;
+  background:#579b54;
+}
+
+.tree{
+  position:absolute;
+  bottom:24px;
+  font-size:32px;
+  z-index:2;
+}
+
+.tree.left{
+  left:7px;
+}
+
+.tree.right{
+  right:7px;
+}
+
 .building{
-  font-size:54px;
-  margin-bottom:10px;
+  position:relative;
+  z-index:2;
+  font-size:65px;
+  margin-bottom:20px;
+  filter:drop-shadow(0 3px 2px #3338);
 }
-.role{
-  display:inline-block;
-  margin-top:6px;
-  padding:4px 8px;
-  border-radius:999px;
-  background:#ffffff20;
-  font-size:12px;
-}
-.house p{
+
+.house h3{
   overflow-wrap:anywhere;
 }
-small{
+
+.role{
+  display:inline-block;
+  background:#ffffff20;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  margin-top:8px;
+}
+
+#ranking p{
+  background:#263e5e;
+  padding:10px;
+  border-radius:9px;
+}
+
+#president{
+  color:#52edaa;
+  font-weight:bold;
+}
+
+#feed{
+  max-height:200px;
+  overflow:auto;
+}
+
+.event{
+  padding:9px;
+  border-bottom:1px solid #ffffff18;
+}
+
+.subtitle{
   color:#b9cce0;
 }
-#feed{max-height:150px;overflow:auto}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#9aabc0;
+}
+
+@media(max-width:500px){
+  header h1{
+    font-size:30px;
+  }
+
+  .city{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  input{
+    max-width:100%;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🏙️ ZIX CITY</h1>
-<p>A cidade dos seguidores!</p>
+  <h1>🏙️ ZIX CITY</h1>
+  <p>A cidade dos seguidores!</p>
+  <div>🏠 Uma casa para cada morador!</div>
 </header>
+
 <main>
-<div class="panel">
-<h2>🏠 Novo morador</h2>
-<input id="person" placeholder="Nome do seguidor">
-<button onclick="follow()">Criar casa</button>
-</div>
 
-<div class="panel">
-<h2>🎁 Presentes e moedas</h2>
-<input id="giftName" placeholder="Nome da pessoa">
-<input id="giftCoins" type="number" min="1" placeholder="Moedas">
-<button onclick="gift()">Enviar moedas</button>
-</div>
+  <div class="panel">
+    <h2>🏠 Novo morador</h2>
+    <input id="person" placeholder="Nome do seguidor">
+    <button onclick="follow()">Criar casa</button>
+  </div>
 
-<div class="panel">
-<h2>👑 Presidente</h2>
-<div id="president">Aguardando moradores...</div>
-</div>
+  <div class="panel">
+    <h2>🎁 Presentes e moedas</h2>
+    <input id="giftName" placeholder="Nome da pessoa">
+    <input id="giftCoins" type="number" min="1" placeholder="Moedas">
+    <button onclick="gift()">Enviar moedas</button>
+  </div>
 
-<div class="panel">
-<h2>🏆 Ranking de moedas</h2>
-<div id="ranking"></div>
-</div>
+  <div class="panel">
+    <h2>👑 Presidente</h2>
+    <div id="president">Aguardando moradores...</div>
+  </div>
 
-<h2>🌆 Nossa cidade</h2>
-<div class="city" id="city"></div>
+  <div class="panel">
+    <h2>🏆 Ranking de moedas</h2>
+    <div id="ranking">Ainda não há participantes.</div>
+  </div>
 
-<div class="panel">
-<h3>📢 Eventos da cidade</h3>
-<div id="feed">Cidade iniciada!</div>
-</div>
+  <h2>🌆 Nossa cidade</h2>
+  <p class="subtitle">Veja todas as casas dos moradores!</p>
+
+  <div class="city" id="city"></div>
+
+  <div class="panel" style="margin-top:20px">
+    <h2>📢 Eventos da cidade</h2>
+    <div id="feed">
+      <div class="event">🏙️ ZIX CITY foi iniciada!</div>
+    </div>
+  </div>
+
 </main>
 
+<footer>
+  ZIX CITY © 2026 — Cidade dos Seguidores
+</footer>
+
 <script>
-let people=JSON.parse(localStorage.getItem("zixcity")||"[]");
 
-function log(msg){
-let feed=document.getElementById("feed");
-feed.innerHTML="<p>"+safe(msg)+"</p>"+feed.innerHTML;
+// BANCO DE MORADORES
+let people=[];
+
+try{
+  people=JSON.parse(
+    localStorage.getItem("zixcity")||"[]"
+  );
+
+  if(!Array.isArray(people)){
+    people=[];
+  }
+
+  people=people.filter(p=>
+    p &&
+    typeof p.name==="string" &&
+    Number.isSafeInteger(p.coins) &&
+    p.coins>=0
+  );
+
+}catch(error){
+  people=[];
 }
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
+// SALVAR
 function save(){
-localStorage.setItem("zixcity",JSON.stringify(people));
-render();
+  try{
+    localStorage.setItem(
+      "zixcity",
+      JSON.stringify(people)
+    );
+  }catch(error){
+    alert("Não foi possível salvar os moradores.");
+  }
+
+  render();
 }
 
+// EVENTOS
+function log(message){
+  const feed=document.getElementById("feed");
+
+  const item=document.createElement("div");
+
+  item.className="event";
+  item.textContent=message;
+
+  feed.prepend(item);
+}
+
+// CRIAR MORADOR
 function follow(){
-let name=document.getElementById("person").value.trim();
-if(!name)return alert("Digite um nome!");
-if(people.some(p=>p.name.toLowerCase()===name.toLowerCase()))
-return alert("Essa pessoa já tem casa!");
 
-people.push({name,coins:0});
-document.getElementById("person").value="";
-log("🏠 "+name+" ganhou uma casa!");
-save();
+  const input=document.getElementById("person");
+  const name=input.value.trim();
+
+  if(!name){
+    alert("Digite o nome do morador!");
+    return;
+  }
+
+  const exists=people.some(
+    p=>p.name.toLowerCase()===name.toLowerCase()
+  );
+
+  if(exists){
+    alert("Essa pessoa já tem uma casa!");
+    return;
+  }
+
+  people.push({
+    name:name,
+    coins:0
+  });
+
+  input.value="";
+
+  log("🏠 "+name+" ganhou uma casa!");
+
+  save();
 }
 
+// ENVIAR MOEDAS
 function gift(){
-let name=document.getElementById("giftName").value.trim();
-let coins=Number(document.getElementById("giftCoins").value);
-if(!name||!Number.isInteger(coins)||coins<=0)
-return alert("Confira o nome e as moedas!");
 
-let p=people.find(p=>p.name.toLowerCase()===name.toLowerCase());
-if(!p){
-p={name,coins:0};
-people.push(p);
-log("🏠 Casa criada para "+name);
-}
-p.coins+=coins;
-log("🪙 "+name+" recebeu "+coins+" moedas!");
-document.getElementById("giftCoins").value="";
-save();
+  const name=document
+    .getElementById("giftName")
+    .value.trim();
+
+  const amount=Number(
+    document.getElementById("giftCoins").value
+  );
+
+  if(!name){
+    alert("Digite o nome da pessoa!");
+    return;
+  }
+
+  if(
+    !Number.isSafeInteger(amount) ||
+    amount<=0
+  ){
+    alert("Digite uma quantidade válida de moedas!");
+    return;
+  }
+
+  let person=people.find(
+    p=>p.name.toLowerCase()===name.toLowerCase()
+  );
+
+  if(!person){
+
+    person={
+      name:name,
+      coins:0
+    };
+
+    people.push(person);
+
+    log("🏠 Casa criada para "+name+"!");
+  }
+
+  if(person.coins>Number.MAX_SAFE_INTEGER-amount){
+    alert("Quantidade de moedas muito alta!");
+    return;
+  }
+
+  person.coins+=amount;
+
+  document.getElementById("giftName").value="";
+  document.getElementById("giftCoins").value="";
+
+  log("🪙 "+name+" recebeu "+amount+" moedas!");
+
+  save();
 }
 
+// DESENHAR CIDADE
 function render(){
-let sorted=[...people].sort((a,b)=>b.coins-a.coins);
-let leader=sorted[0];
 
-document.getElementById("president").innerHTML=
-leader?"👑 "+safe(leader.name)+" é o presidente!":"Aguardando moradores...";
+  const sorted=[...people].sort(
+    (a,b)=>b.coins-a.coins
+  );
 
-document.getElementById("ranking").innerHTML=
-sorted.slice(0,10).map((p,i)=>
-"<p>"+(i+1)+"º "+safe(p.name)+" — 🪙 "+p.coins+"</p>"
-).join("")||"Ainda não há moedas.";
+  const leader=sorted.find(p=>p.coins>0);
 
-document.getElementById("city").innerHTML=
-people.map(p=>`
-<div class="house">
-<span>${p===leader&&p.coins>0?"🏰":"🏠"}</span>
-<p><b>${safe(p.name)}</b></p>
-<small>🪙 ${p.coins} moedas</small>
-</div>`).join("");
+  // PRESIDENTE
+  document.getElementById("president").textContent=
+    leader
+    ? "👑 "+leader.name+" é o presidente!"
+    : "Aguardando moedas...";
+
+  // RANKING
+  document.getElementById("ranking").innerHTML=
+    sorted.slice(0,10).map((p,i)=>
+      "<p>"+
+      (i+1)+"º — "+
+      safe(p.name)+
+      " — 🪙 "+
+      p.coins+
+      "</p>"
+    ).join("") || "Ainda não há participantes.";
+
+  // CASAS
+  document.getElementById("city").innerHTML=
+
+    people.map(p=>{
+
+      let building="🏠";
+      let role="Morador";
+
+      if(p===leader){
+        building="🏰";
+        role="👑 Presidente";
+
+      }else if(p.coins>=100){
+        building="🏡";
+        role="💎 Mansão";
+
+      }else if(p.coins>=50){
+        building="🏠";
+        role="⭐ Casa melhorada";
+      }
+
+      return `
+        <div class="house">
+
+          <div class="lot">
+
+            <span class="tree left">🌳</span>
+
+            <div class="building">
+              ${building}
+            </div>
+
+            <span class="tree right">🌲</span>
+
+            <div class="ground"></div>
+
+          </div>
+
+          <h3>${safe(p.name)}</h3>
+
+          <small>🪙 ${p.coins} moedas</small>
+
+          <br>
+
+          <span class="role">${role}</span>
+
+        </div>
+      `;
+
+    }).join("");
 }
+
+// PROTEGER NOMES
+function safe(value){
+
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
+}
+
+// INICIAR
 render();
+
 </script>
+
 </body>
 </html>
