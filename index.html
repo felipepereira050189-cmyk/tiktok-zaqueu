@@ -15,11 +15,46 @@ main{max-width:950px;margin:auto;padding:18px}
 input,button{padding:12px;border:0;border-radius:8px;margin:4px}
 input{max-width:180px}
 button{background:#52edaa;cursor:pointer;font-weight:bold}
-.city{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.house{background:#263e5e;padding:15px;text-align:center;border-radius:12px}
-.house span{font-size:42px}
-.house p{overflow-wrap:anywhere}
-small{color:#b9cce0}
+.city{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;
+}
+.house{
+  background:#263e5e;
+  padding:12px;
+  text-align:center;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 6px 18px #0004;
+}
+.lot{
+  height:110px;
+  border-radius:12px;
+  background:linear-gradient(#87ceeb 45%,#6fc276 45%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  margin-bottom:10px;
+}
+.building{
+  font-size:54px;
+  margin-bottom:10px;
+}
+.role{
+  display:inline-block;
+  margin-top:6px;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#ffffff20;
+  font-size:12px;
+}
+.house p{
+  overflow-wrap:anywhere;
+}
+small{
+  color:#b9cce0;
+}
 #feed{max-height:150px;overflow:auto}
 </style>
 </head>
