@@ -3,460 +3,364 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZIX CITY</title>
-
 <style>
-*{
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-  margin:0;
-  min-height:100vh;
-  background:#101827;
-  color:white;
-  font-family:Arial,sans-serif;
+ margin:0;
+ background:#183d36;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-
 header{
-  width:100%;
-  padding:30px 15px;
-  text-align:center;
-  background:linear-gradient(135deg,#172943,#263e5e);
+ background:linear-gradient(120deg,#142e42,#245b55);
+ padding:15px 22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
 }
-
-header h1{
-  color:#52edaa;
-  font-size:42px;
-  margin:0;
+header h1{margin:0;color:#75f5bd;font-size:30px}
+header p{margin:5px 0;color:#d2eee1}
+button,input{
+ padding:11px;
+ border:0;
+ border-radius:9px;
+ margin:3px;
 }
-
-header p{
-  color:#dce8f5;
-  font-size:17px;
-}
-
-main{
-  width:100%;
-  max-width:none;
-  min-height:100vh;
-  margin:0;
-  padding:25px 30px;
-}
-
-.panel{
-  width:100%;
-  padding:22px;
-  margin-bottom:20px;
-  border-radius:16px;
-  background:#1c2b43;
-}
-
-input,button{
-  padding:13px;
-  margin:5px;
-  border:0;
-  border-radius:9px;
-  font-size:15px;
-}
-
-input{
-  width:220px;
-  max-width:100%;
-}
-
 button{
-  background:#52edaa;
-  color:#102030;
-  font-weight:bold;
-  cursor:pointer;
+ background:#65e9a8;
+ color:#123c30;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-button:hover{
-  background:#36d995;
+input{max-width:190px}
+.controls{
+ background:#20483f;
+ padding:12px 20px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ align-items:center;
 }
-
-.city{
-  width:100%;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
+.status{
+ margin-left:auto;
+ color:#a9f4ce;
 }
-
-.house{
-  background:#263e5e;
-  padding:14px;
-  border-radius:16px;
-  text-align:center;
-  overflow:hidden;
-  box-shadow:0 6px 18px #0004;
+.dashboard{
+ display:grid;
+ grid-template-columns:1fr 230px;
+ gap:12px;
+ padding:12px;
 }
-
+.map{
+ min-height:calc(100vh - 145px);
+ background-color:#75ad70;
+ background-image:
+ linear-gradient(90deg,transparent 48%,#c6b991 48%,#c6b991 52%,transparent 52%),
+ linear-gradient(transparent 48%,#c6b991 48%,#c6b991 52%,transparent 52%);
+ background-size:280px 240px;
+ border:5px solid #9bd28c;
+ border-radius:16px;
+ padding:15px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+ align-content:start;
+}
 .lot{
-  height:175px;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  justify-content:center;
-  align-items:flex-end;
-  border-radius:12px;
-  background:linear-gradient(
-    #87ceeb 0 55%,
-    #78bd68 55% 100%
-  );
+ min-height:170px;
+ background:#8bd18a;
+ border:3px solid #589d64;
+ border-radius:12px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ box-shadow:0 4px 0 #427b4d;
+ overflow:hidden;
 }
-
-.ground{
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:32px;
-  background:#579b54;
+.lot:nth-child(3n){background:#9bd98d}
+.lot:nth-child(3n+1){background:#83c77d}
+.house{
+ position:relative;
+ width:92px;
+ height:75px;
+ margin-top:22px;
+ background:#ffe0a0;
+ border:4px solid #9c6241;
+ border-radius:5px 5px 3px 3px;
+ box-shadow:0 5px 0 #547b48;
 }
-
+.roof{
+ position:absolute;
+ width:0;
+ height:0;
+ border-left:54px solid transparent;
+ border-right:54px solid transparent;
+ border-bottom:46px solid #d95748;
+ top:-47px;
+ left:-12px;
+ filter:drop-shadow(0 3px 0 #833d38);
+}
+.window{
+ position:absolute;
+ width:18px;
+ height:22px;
+ top:17px;
+ background:#8de4f3;
+ border:3px solid white;
+}
+.window.one{left:8px}
+.window.two{right:8px}
+.door{
+ position:absolute;
+ width:20px;
+ height:34px;
+ bottom:0;
+ left:32px;
+ background:#935b37;
+ border-radius:5px 5px 0 0;
+ border:2px solid #70432b;
+}
 .tree{
-  position:absolute;
-  bottom:25px;
-  z-index:2;
-  font-size:38px;
+ position:absolute;
+ bottom:32px;
+ font-size:30px;
 }
-
-.tree.left{
-  left:8px;
+.tree.left{left:5px}
+.tree.right{right:5px}
+.lot-name{
+ font-weight:bold;
+ color:#173d2c;
+ margin-top:29px;
+ max-width:95%;
+ overflow-wrap:anywhere;
+ text-align:center;
+ font-size:13px;
 }
-
-.tree.right{
-  right:8px;
+.lot-info{
+ font-size:11px;
+ color:#214d36;
+ font-weight:bold;
+ margin-top:4px;
 }
-
-.building{
-  position:relative;
-  z-index:3;
-  font-size:76px;
-  margin-bottom:20px;
-  filter:drop-shadow(0 4px 3px #3338);
+.tag{
+ position:absolute;
+ top:5px;
+ left:5px;
+ font-size:10px;
+ background:#173e32;
+ color:white;
+ padding:4px 6px;
+ border-radius:8px;
+ z-index:3;
 }
-
-.house h3{
-  overflow-wrap:anywhere;
+.side{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
 }
-
-.role{
-  display:inline-block;
-  margin-top:9px;
-  padding:7px 12px;
-  border-radius:20px;
-  background:#ffffff20;
-  font-size:13px;
+.panel{
+ background:#20483f;
+ padding:14px;
+ border-radius:13px;
 }
-
-#president{
-  color:#52edaa;
-  font-weight:bold;
-  font-size:20px;
-}
-
+.panel h3{margin:3px 0 12px;color:#8ef0bd}
 #ranking p{
-  padding:12px;
-  background:#263e5e;
-  border-radius:10px;
+ background:#315d4e;
+ padding:8px;
+ border-radius:7px;
+ margin:5px 0;
+ font-size:13px;
 }
-
+#president{color:#ffe28b;font-weight:bold}
 #feed{
-  max-height:230px;
-  overflow:auto;
+ max-height:180px;
+ overflow:auto;
+ font-size:12px;
 }
-
 .event{
-  padding:12px;
-  border-bottom:1px solid #ffffff18;
+ padding:7px 0;
+ border-bottom:1px solid #ffffff20;
 }
-
-.subtitle{
-  color:#b9cce0;
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:60px 15px;
+ color:#164b36;
+ font-weight:bold;
 }
-
-footer{
-  width:100%;
-  text-align:center;
-  padding:25px;
-  color:#9aabc0;
-  background:#172943;
-}
-
-@media(max-width:600px){
-  main{
-    padding:14px;
-  }
-
-  header h1{
-    font-size:32px;
-  }
-
-  .city{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .house{
-    padding:8px;
-  }
-
-  .lot{
-    height:125px;
-  }
-
-  .building{
-    font-size:55px;
-  }
-
-  input{
-    width:100%;
-  }
+footer{text-align:center;padding:12px;color:#bdebd4}
+@media(max-width:700px){
+ .dashboard{grid-template-columns:1fr}
+ .map{min-height:65vh;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:8px}
+ .side{display:grid;grid-template-columns:1fr 1fr}
+ header h1{font-size:25px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
+ <div>
   <h1>🏙️ ZIX CITY</h1>
   <p>A cidade dos seguidores!</p>
-  <div>🌳 Uma cidade que nunca para de crescer!</div>
+ </div>
+ <button onclick="fullscreen()">⛶ TELA CHEIA</button>
 </header>
 
-<main>
+<div class="controls">
+ <input id="person" placeholder="Nome do seguidor">
+ <button onclick="follow()">🏠 Criar morador</button>
+ <input id="giftName" placeholder="Nome do doador">
+ <input id="giftCoins" type="number" min="1" placeholder="Moedas">
+ <button onclick="gift()">🎁 Enviar presente</button>
+ <span class="status" id="count">🏡 0 moradores</span>
+</div>
+
+<div class="dashboard">
+ <section>
+  <div class="map" id="city">
+   <div class="empty">🌳 SUA CIDADE ESTÁ SENDO PREPARADA...</div>
+  </div>
+ </section>
+
+ <aside class="side">
+  <div class="panel">
+   <h3>👑 Presidente</h3>
+   <div id="president">Aguardando...</div>
+  </div>
 
   <div class="panel">
-    <h2>🏠 Novo morador</h2>
-    <input id="person" placeholder="Nome do seguidor">
-    <button onclick="follow()">Criar casa</button>
+   <h3>🏆 TOP 10</h3>
+   <div id="ranking">Sem participantes.</div>
   </div>
 
   <div class="panel">
-    <h2>🎁 Presentes e moedas</h2>
-    <input id="giftName" placeholder="Nome da pessoa">
-    <input id="giftCoins" type="number" min="1" placeholder="Quantidade de moedas">
-    <button onclick="gift()">Enviar moedas</button>
+   <h3>📢 Eventos</h3>
+   <div id="feed">🏙️ Cidade iniciada!</div>
   </div>
+ </aside>
+</div>
 
-  <div class="panel">
-    <h2>👑 Presidente da cidade</h2>
-    <div id="president">Aguardando moradores...</div>
-  </div>
-
-  <div class="panel">
-    <h2>🏆 Ranking de moedas</h2>
-    <div id="ranking">Ainda não há participantes.</div>
-  </div>
-
-  <h2>🌆 Nossa cidade</h2>
-  <p class="subtitle">Cada morador possui seu próprio terreno!</p>
-
-  <div class="city" id="city"></div>
-
-  <div class="panel" style="margin-top:22px">
-    <h2>📢 Eventos da cidade</h2>
-    <div id="feed">
-      <div class="event">🏙️ ZIX CITY foi iniciada!</div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  ZIX CITY © 2026 — Cidade dos Seguidores
-</footer>
+<footer>ZIX CITY © 2026 — Cidade dos Seguidores</footer>
 
 <script>
-
 let people=[];
-
 try{
-  people=JSON.parse(
-    localStorage.getItem("zixcity")||"[]"
-  );
+ people=JSON.parse(localStorage.getItem("zixcity")||"[]");
+ if(!Array.isArray(people))people=[];
+ people=people.filter(p=>p&&typeof p.name==="string"&&Number.isSafeInteger(p.coins)&&p.coins>=0);
+}catch(e){people=[];}
 
-  if(!Array.isArray(people)) people=[];
-
-  people=people.filter(p=>
-    p &&
-    typeof p.name==="string" &&
-    Number.isSafeInteger(p.coins) &&
-    p.coins>=0
-  );
-
-}catch(e){
-  people=[];
-}
-
-function safe(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function save(){
-  try{
-    localStorage.setItem(
-      "zixcity",
-      JSON.stringify(people)
-    );
-  }catch(e){
-    alert("Erro ao salvar os moradores.");
-  }
-
-  render();
+ localStorage.setItem("zixcity",JSON.stringify(people));
+ render();
 }
 
-function log(message){
-  const feed=document.getElementById("feed");
-  const item=document.createElement("div");
-
-  item.className="event";
-  item.textContent=message;
-
-  feed.prepend(item);
+function log(msg){
+ let el=document.createElement("div");
+ el.className="event";
+ el.textContent=msg;
+ document.getElementById("feed").prepend(el);
 }
 
 function follow(){
-
-  const input=document.getElementById("person");
-  const name=input.value.trim();
-
-  if(!name){
-    alert("Digite o nome do morador!");
-    return;
-  }
-
-  if(people.some(p=>
-    p.name.toLowerCase()===name.toLowerCase()
-  )){
-    alert("Esse morador já existe!");
-    return;
-  }
-
-  people.push({
-    name:name,
-    coins:0
-  });
-
-  input.value="";
-
-  log("🏠 "+name+" ganhou uma casa!");
-
-  save();
+ let input=document.getElementById("person");
+ let name=input.value.trim();
+ if(!name)return alert("Digite um nome!");
+ if(people.some(p=>p.name.toLowerCase()===name.toLowerCase()))
+ return alert("Esse morador já existe!");
+ people.push({name,coins:0});
+ input.value="";
+ log("🏠 "+name+" construiu uma casa!");
+ save();
 }
 
 function gift(){
+ let name=document.getElementById("giftName").value.trim();
+ let amount=Number(document.getElementById("giftCoins").value);
+ if(!name||!Number.isSafeInteger(amount)||amount<=0)
+ return alert("Confira o nome e as moedas!");
+ let p=people.find(p=>p.name.toLowerCase()===name.toLowerCase());
+ if(!p){
+ p={name,coins:0};
+ people.push(p);
+ log("🏠 Casa construída para "+name);
+ }
+ if(p.coins>Number.MAX_SAFE_INTEGER-amount)
+ return alert("Quantidade muito alta!");
+ p.coins+=amount;
+ document.getElementById("giftName").value="";
+ document.getElementById("giftCoins").value="";
+ log("🎁 "+name+" recebeu "+amount+" moedas!");
+ save();
+}
 
-  const name=document.getElementById("giftName").value.trim();
-  const amount=Number(document.getElementById("giftCoins").value);
-
-  if(!name){
-    alert("Digite o nome da pessoa!");
-    return;
-  }
-
-  if(!Number.isSafeInteger(amount)||amount<=0){
-    alert("Digite uma quantidade válida!");
-    return;
-  }
-
-  let person=people.find(p=>
-    p.name.toLowerCase()===name.toLowerCase()
-  );
-
-  if(!person){
-    person={name:name,coins:0};
-    people.push(person);
-    log("🏠 Casa criada para "+name+"!");
-  }
-
-  if(person.coins>Number.MAX_SAFE_INTEGER-amount){
-    alert("Quantidade muito alta!");
-    return;
-  }
-
-  person.coins+=amount;
-
-  document.getElementById("giftName").value="";
-  document.getElementById("giftCoins").value="";
-
-  log("🪙 "+name+" recebeu "+amount+" moedas!");
-
-  save();
+function fullscreen(){
+ if(!document.fullscreenElement){
+ document.documentElement.requestFullscreen?.();
+ }else{
+ document.exitFullscreen?.();
+ }
 }
 
 function render(){
+ let sorted=[...people].sort((a,b)=>b.coins-a.coins);
+ let leader=sorted.find(p=>p.coins>0);
 
-  const sorted=[...people].sort(
-    (a,b)=>b.coins-a.coins
-  );
+ document.getElementById("count").textContent="🏡 "+people.length+" moradores";
+ document.getElementById("president").textContent=
+ leader?"👑 "+leader.name:"Aguardando moedas...";
 
-  const leader=sorted.find(p=>p.coins>0);
+ document.getElementById("ranking").innerHTML=
+ sorted.slice(0,10).map((p,i)=>
+ `<p>${i+1}º ${safe(p.name)} — 🪙 ${p.coins}</p>`
+ ).join("")||"Sem participantes.";
 
-  document.getElementById("president").textContent=
-    leader
-    ? "👑 "+leader.name+" é o presidente!"
-    : "Aguardando moedas...";
+ document.getElementById("city").innerHTML=
+ people.map(p=>{
+ let tag="MORADOR";
+ let roof="#d95748";
+ if(p===leader){
+ tag="PRESIDENTE";
+ roof="#d6a52c";
+ }else if(p.coins>=100){
+ tag="MANSÃO";
+ roof="#7256bb";
+ }else if(p.coins>=50){
+ tag="CASA VIP";
+ roof="#3488ce";
+ }
 
-  document.getElementById("ranking").innerHTML=
-    sorted.slice(0,10).map((p,i)=>
-      `<p>${i+1}º — ${safe(p.name)} — 🪙 ${p.coins}</p>`
-    ).join("") || "Ainda não há participantes.";
-
-  document.getElementById("city").innerHTML=
-    people.map(p=>{
-
-      let building="🏠";
-      let role="Morador";
-
-      if(p===leader){
-        building="🏰";
-        role="👑 Presidente";
-      }else if(p.coins>=100){
-        building="🏡";
-        role="💎 Mansão";
-      }else if(p.coins>=50){
-        building="🏠";
-        role="⭐ Casa melhorada";
-      }
-
-      return `
-        <div class="house">
-
-          <div class="lot">
-            <span class="tree left">🌳</span>
-
-            <div class="building">${building}</div>
-
-            <span class="tree right">🌲</span>
-
-            <div class="ground"></div>
-          </div>
-
-          <h3>${safe(p.name)}</h3>
-
-          <small>🪙 ${p.coins} moedas</small>
-
-          <br>
-
-          <span class="role">${role}</span>
-
-        </div>
-      `;
-    }).join("");
+ return `
+ <div class="lot">
+  <span class="tag">${tag}</span>
+  <span class="tree left">🌳</span>
+  <span class="tree right">🌲</span>
+  <div class="house">
+   <div class="roof" style="border-bottom-color:${roof}"></div>
+   <div class="window one"></div>
+   <div class="window two"></div>
+   <div class="door"></div>
+  </div>
+  <div class="lot-name">${safe(p.name)}</div>
+  <div class="lot-info">🪙 ${p.coins} moedas</div>
+ </div>`;
+ }).join("")||'<div class="empty">🌳🏡 SUA CIDADE ESTÁ VAZIA!<br>Adicione o primeiro morador!</div>';
 }
 
 render();
-
 </script>
-
 </body>
 </html>
